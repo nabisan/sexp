@@ -1,0 +1,25 @@
+[package]
+name = "sexp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+bin_prot = { git = "https://github.com/nabisan/bin_prot", tag = "v0.3.0" }
+sexp_derive = { path = "../sexp_derive", version = "0.1.0" }
+
+[dev-dependencies]
+expect_test = { git = "https://github.com/nabisan/expect_test", tag = "v0.1.0" }
+
+[lints]
+workspace = true
+
+[[test]]
+name = "transcript"
+harness = false
+
+[[bench]]
+name = "sexp"
+harness = false

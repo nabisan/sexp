@@ -1,0 +1,5 @@
+(executables
+ (names golden bench)
+ (libraries sexplib0 parsexp unix)
+ (preprocess
+  (pps ppx_sexp_conv)))
