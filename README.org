@@ -1,41 +1,16 @@
 #+OPTIONS: ^:nil
 
-sexp: s-expressions with sexplib0's exact behavior. Machine and human
-printing, a streaming parser with parsexp's error positions and messages,
-conversions for std types, and #[derive(SexpOf, OfSexp)] with ppx_sexp_conv's
-encoding and error messages. Atoms are bytes. Parsing, printing and drop are
-iterative, so nesting depth is bounded only by memory.
+sexp: S-expressions.
+
+Machine and human printing, a streaming parser with exact error positions,
+and #[derive(SexpOf, OfSexp)].
 
 Architectures: x86_64, arm64.
-
-#+begin_src rust
-#[derive(SexpOf, OfSexp)]
-struct Order {
-    id: i64,
-    px: f64,
-    #[sexp(default = 1)]
-    qty: i64,
-    #[sexp(option)]
-    venue: Option<String>,
-    #[sexp(bool)]
-    post_only: bool,
-}
-
-let o = Order::of_sexp(&sexp::parse(b"((id 7) (px 101.25) (post_only))")?)?;
-println!("{}", o.sexp_of());   // ((id 7)(px 101.25)(qty 1)(post_only))
-println!("{:#}", o.sexp_of()); // ((id 7) (px 101.25) (qty 1) (post_only))
-#+end_src
-
-Field attributes: default = EXPR, option, list, bool, omit_nil, rename = "..".
-Container attribute: allow_extra_fields.
 
 #+begin_src sh
 make check
 make bench
 make golden
 #+end_src
-
-make bench and make golden need an opam switch (SWITCH=) with sexplib0,
-parsexp and ppx_sexp_conv. tests/golden.txt holds the reference outputs.
 
 MIT, see LICENSE.
